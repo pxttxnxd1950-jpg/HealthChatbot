@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Health Assistant</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3f2fd,
+            #f5f9fc
+        );
+
+    color: #263238;
+
+}
+
+
+.header {
+
+    background:
+        linear-gradient(
+            135deg,
+            #1565c0,
+            #1976d2
+        );
+
+    color: white;
+
+    padding: 28px 20px;
+
+    text-align: center;
+
+}
+
+
+.logo {
+
+    font-size: 46px;
+
+}
+
+
+.header h1 {
+
+    margin: 5px 0;
+
+    font-size: 30px;
+
+}
+
+
+.header p {
+
+    margin: 5px 0;
+
+    opacity: 0.9;
+
+}
+
+
+.container {
+
+    width: 92%;
+
+    max-width: 1000px;
+
+    margin: 25px auto;
+
+}
+
+
+/* Emergency */
+
+.emergency {
+
+    background: #fff5f5;
+
+    border:
+        2px solid
+        #e53935;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.emergency h2 {
+
+    color: #c62828;
+
+    margin-top: 0;
+
+}
+
+
+.emergency-button {
+
+    background: #d32f2f;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+.emergency-button:hover {
+
+    background: #b71c1c;
+
+}
+
+
+/* Main card */
+
+.chat-card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 5px 25px
+        rgba(0,0,0,0.08);
+
+}
+
+
+/* Suggestions */
+
+.section-title {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+
+}
+
+
+.suggestions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.suggestion {
+
+    background: #e3f2fd;
+
+    border: 1px solid #90caf9;
+
+    color: #1565c0;
+
+    padding: 9px 13px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+}
+
+
+.suggestion:hover {
+
+    background: #bbdefb;
+
+}
+
+
+/* Chat */
+
+#chat {
+
+    height: 440px;
+
+    overflow-y: auto;
+
+    padding: 12px;
+
+    background: #f8fafc;
+
+    border:
+        1px solid
+        #e0e0e0;
+
+    border-radius: 14px;
+
+}
+
+
+.message {
+
+    padding: 13px 16px;
+
+    border-radius: 14px;
+
+    margin: 12px 0;
+
+    max-width: 88%;
+
+    white-space: pre-line;
+
+    line-height: 1.6;
+
+}
+
+
+.user {
+
+    background: #e3f2fd;
+
+    margin-left: auto;
+
+}
+
+
+.bot {
+
+    background: #eeeeee;
+
+    margin-right: auto;
+
+}
+
+
+.emergency-message {
+
+    background: #ffebee;
+
+    color: #b71c1c;
+
+    border:
+        2px solid
+        #ef5350;
+
+    margin-right: auto;
+
+}
+
+
+/* Input */
+
+.input-area {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+
+#question {
+
+    flex: 1;
+
+    padding: 15px;
+
+    border:
+        1px solid
+        #bdbdbd;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    outline: none;
+
+}
+
+
+#question:focus {
+
+    border-color: #1976d2;
+
+}
+
+
+#send {
+
+    background: #1976d2;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 0 25px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+#send:hover {
+
+    background: #1565c0;
+
+}
+
+
+#send:disabled {
+
+    background: #90a4ae;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Bottom buttons */
+
+.bottom-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+}
+
+
+.bottom-buttons button {
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+
+.clear {
+
+    background: #eeeeee;
+
+}
+
+
+.reference {
+
+    background: #e8f5e9;
+
+}
+
+
+/* Reference */
+
+.references {
+
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    background: #f1f8e9;
+
+}
+
+
+.references h3 {
+
+    margin-top: 0;
+
+}
+
+
+/* Footer */
+
+.footer {
+
+    text-align: center;
+
+    color: #78909c;
+
+    font-size: 13px;
+
+    padding: 25px;
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .input-area {
+
+        flex-direction: column;
+
+    }
+
+
+    #send {
+
+        padding: 14px;
+
+    }
+
+
+    .bottom-buttons {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .message {
+
+        max-width: 95%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div class="logo">
+        🩺
+    </div>
+
+    <h1>
+        Health Assistant
+    </h1>
+
+    <p>
+        ระบบถามตอบปัญหาสุขภาพเบื้องต้น
+    </p>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- Emergency -->
+
+<section class="emergency">
+
+    <h2>
+        🚨 ระบบฉุกเฉิน
+    </h2>
+
+    <p>
+        หากมีอาการรุนแรง เช่น
+        หายใจไม่ออก หมดสติ
+        หรือเจ็บหน้าอกรุนแรง
+        ให้ขอความช่วยเหลือทันที
+    </p>
+
+    <button
+        class="emergency-button"
+        onclick="showEmergency()">
+
+        โทรฉุกเฉิน 1669
+
+    </button>
+
+</section>
+
+
+<!-- Chat -->
+
+<section class="chat-card">
+
+
+<div class="section-title">
+
+    อาการที่พบบ่อย
+
+</div>
+
+
+<div class="suggestions">
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('มีไข้')">
+
+        🌡️ มีไข้
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('ปวดหัว')">
+
+        🤕 ปวดหัว
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('ไอและเจ็บคอ')">
+
+        😷 ไอ / เจ็บคอ
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('ปวดท้อง')">
+
+        🤢 ปวดท้อง
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('เวียนหัว')">
+
+        🌀 เวียนหัว
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('ปวดฟัน')">
+
+        🦷 ปวดฟัน
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('มีผื่น')">
+
+        🔴 มีผื่น
+
+    </button>
+
+
+    <button
+        class="suggestion"
+        onclick="useSuggestion('นอนไม่หลับ')">
+
+        😴 นอนไม่หลับ
+
+    </button>
+
+</div>
+
+
+<div id="chat">
+
+
+<div class="message bot">
+
+    🩺 สวัสดีครับ
+
+    ผมคือ Health Assistant
+    ระบบถามตอบปัญหาสุขภาพเบื้องต้น
+
+    คุณสามารถพิมพ์อาการของคุณ
+    หรือกดเลือกอาการด้านบนได้เลย
+
+</div>
+
+
+</div>
+
+
+<div class="input-area">
+
+
+<input
+    id="question"
+    type="text"
+    placeholder="พิมพ์อาการหรือคำถาม..."
+    autocomplete="off"
+>
+
+
+<button
+    id="send"
+    onclick="sendQuestion()">
+
+    ส่งคำถาม
+
+</button>
+
+
+</div>
+
+
+<div class="bottom-buttons">
+
+
+<button
+    class="clear"
+    onclick="clearChat()">
+
+    🗑️ ล้างแชต
+
+</button>
+
+
+<button
+    class="reference"
+    onclick="toggleReferences()">
+
+    📚 แหล่งอ้างอิง
+
+</button>
+
+
+</div>
+
+
+<div
+    id="references"
+    class="references">
+
+
+<h3>
+    📚 แหล่งอ้างอิง
+</h3>
+
+
+<p>
+    กรมควบคุมโรค
+    กระทรวงสาธารณสุข
+</p>
+
+
+<p>
+    กระทรวงสาธารณสุข ประเทศไทย
+</p>
+
+
+<p>
+    World Health Organization (WHO)
+</p>
+
+
+<p>
+    National Health Service (NHS)
+</p>
+
+
+<p>
+    ระบบนี้เป็นระบบให้ข้อมูลเบื้องต้น
+    ไม่ใช่ระบบวินิจฉัยโรค
+</p>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<footer class="footer">
+
+    Health Assistant © 2026
+
+    <br>
+
+    ระบบให้ข้อมูลสุขภาพเบื้องต้น
+
+</footer>
+
+
+<script>
+
+
+// ============================================
+// ส่งคำถาม
+// ============================================
+
+async function sendQuestion() {
+
+
+    const input =
+        document.getElementById("question");
+
+
+    const question =
+        input.value.trim();
+
+
+    if (!question) {
+
+        alert(
+            "กรุณาพิมพ์อาการหรือคำถามก่อนครับ"
+        );
+
+        input.focus();
+
+        return;
+
+    }
+
+
+    addMessage(
+        question,
+        "user"
+    );
+
+
+    input.value = "";
+
+
+    const send =
+        document.getElementById("send");
+
+
+    send.disabled = true;
+
+    send.innerText =
+        "กำลังประมวลผล...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/ask",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+                            question:
+                                question
+                        })
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server Error"
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        addMessage(
+
+            data.answer,
+
+            data.emergency
+                ? "emergency-message"
+                : "bot"
+
+        );
+
+
+    }
+
+
+    catch (error) {
+
+
+        addMessage(
+
+            "ไม่สามารถเชื่อมต่อกับระบบได้\n\n" +
+
+            "กรุณาตรวจสอบว่า Python Server " +
+            "กำลังทำงานอยู่",
+
+            "bot"
+
+        );
+
+    }
+
+
+    send.disabled = false;
+
+    send.innerText =
+        "ส่งคำถาม";
+
+
+    input.focus();
+
+}
+
+
+// ============================================
+// เพิ่มข้อความ
+// ============================================
+
+function addMessage(
+    text,
+    type
+) {
+
+
+    const chat =
+        document.getElementById("chat");
+
+
+    const message =
+        document.createElement("div");
+
+
+    message.className =
+        "message " + type;
+
+
+    message.innerText =
+        text;
+
+
+    chat.appendChild(
+        message
+    );
+
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+}
+
+
+// ============================================
+// ปุ่มอาการ
+// ============================================
+
+function useSuggestion(
+    text
+) {
+
+
+    const input =
+        document.getElementById("question");
+
+
+    input.value =
+        text;
+
+
+    input.focus();
+
+
+}
+
+
+// ============================================
+// Enter
+// ============================================
+
+document
+    .getElementById("question")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                sendQuestion();
+
+            }
+
+        }
+    );
+
+
+// ============================================
+// ล้างแชต
+// ============================================
+
+function clearChat() {
+
+
+    const chat =
+        document.getElementById("chat");
+
+
+    chat.innerHTML = `
+
+        <div class="message bot">
+
+            🩺 เริ่มการสนทนาใหม่
+
+            พิมพ์อาการของคุณ
+            เพื่อรับคำแนะนำเบื้องต้น
+
+        </div>
+
+    `;
+
+}
+
+
+// ============================================
+// แหล่งอ้างอิง
+// ============================================
+
+function toggleReferences() {
+
+
+    const box =
+        document.getElementById(
+            "references"
+        );
+
+
+    if (
+        box.style.display === "block"
+    ) {
+
+        box.style.display =
+            "none";
+
+    }
+
+    else {
+
+        box.style.display =
+            "block";
+
+    }
+
+}
+
+
+// ============================================
+// ระบบฉุกเฉิน
+// ============================================
+
+function showEmergency() {
+
+
+    alert(
+
+        "🚨 ระบบฉุกเฉิน\n\n" +
+
+        "หากมีอาการรุนแรง เช่น\n\n" +
+
+        "• หายใจไม่ออก\n" +
+        "• หมดสติ\n" +
+        "• เจ็บหน้าอกรุนแรง\n" +
+        "• เลือดออกมาก\n" +
+        "• อาการแพ้รุนแรง\n\n" +
+
+        "ให้โทร 1669\n" +
+
+        "เพื่อขอความช่วยเหลือ " +
+        "ทางการแพทย์ฉุกเฉิน"
+
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
